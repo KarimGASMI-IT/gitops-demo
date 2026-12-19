@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - name: node-app-secure
-          image: karim69009/node-app-secure:v1
+          image: karim69009/node-app-secure:c656db1752d583a94f87dfde35b32f4908acf3d9
           imagePullPolicy: Always
           ports:
             - containerPort: 3000
