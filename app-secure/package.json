@@ -1,8 +1,9 @@
+
 {
   "name": "secure-app",
   "version": "1.0.0",
   "main": "app.js",
   "dependencies": {
-    "express": "4.22.3"
+    "express": "4.17.2"
   }
 }
