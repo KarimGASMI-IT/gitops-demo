@@ -1,0 +1,47 @@
+
+name: TP4 - Trivy Python Apps
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'app-sec/**'
+      - 'app-vuln/**'
+      - '.github/workflows/trivy-scan.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  trivy-scan:
+    name: Scan ${{ matrix.app }}
+    runs-on: ubuntu-24.04
+
+    strategy:
+      fail-fast: false
+      matrix:
+        app:
+          - app-sec
+          - app-vuln
+
+    steps:
+      - name: Recuperer le code
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Construire l'image Docker
+        run: docker build -t ${{ matrix.app }}:latest ./${{ matrix.app }}
+
+      - name: Scanner l'image avec Trivy
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          scan-type: image
+          image-ref: ${{ matrix.app }}:latest
+          format: table
+          severity: HIGH,CRITICAL
+          exit-code: '1'
+          vuln-type: os,library
+          version: v0.76.2
